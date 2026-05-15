@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loopwear</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+    background:#1e3a8a;
+    display:flex;
+    align-items:center;
+    padding:15px 40px;
+    position:relative;
+}
+
+.logo{
+    color:white;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.center-links{
+    display:flex;
+    gap:25px;
+    margin:0 auto;
+}
+
+.center-links button,
+.right-links button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.center-links button:hover,
+.right-links button:hover{
+    color:#93c5fd;
+}
+
+/* ---------- CONTACT DROPDOWN ---------- */
+.contact-dropdown{
+    display:none;
+    position:absolute;
+    top:60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    width:220px;
+}
+
+.contact-dropdown p{
+    margin:5px 0;
+}
+
+.social{
+    cursor:pointer;
+    margin:8px 0;
+}
+
+.social span{
+    display:none;
+    font-size:12px;
+    color:#555;
+}
+
+.social:hover span{
+    display:block;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+    width:90%;
+    height:400px;
+    margin:40px auto;
+    border-radius:10px;
+    background-image:url("img/Gemini_Generated_Image_3sddb23sddb23sdd.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding-left:60px;
+    color:white;
+}
+
+.hero-content{
+    max-width:40%;
+}
+
+.hero button{
+    padding:10px 20px;
+    border:none;
+    background:#1e3a8a;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* ---------- GRID ---------- */
+.grid-container{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    height:200px;
+    border-radius:8px;
+    overflow:hidden;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card-info{
+    background:white;
+    padding:10px;
+    text-align:center;
+}
+
+.card-info h4{
+    margin:5px 0;
+}
+
+.card-info p{
+    margin:0;
+    color:#1e3a8a;
+    font-weight:bold;
+}
+
+/* IMAGES */
+.card1{background-image:url("img/camisa.jpg");}
+.card2{background-image:url("img/camisa2.jpg");}
+.card3{background-image:url("img/cat3.jpg");}
+.card4{background-image:url("img/cat4.jpg");}
+.card5{background-image:url("img/cat5.jpg");}
+.card6{background-image:url("img/cat6.jpg");}
+.card7{background-image:url("img/cat7.jpg");}
+.card8{background-image:url("img/cat8.jpg");}
+
+/* ---------- MODALS ---------- */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    border-radius:8px;
+    width:300px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.modal-content input{
+    padding:8px;
+}
+
+.modal-content button{
+    padding:8px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.close{
+    cursor:pointer;
+    color:red;
+    align-self:flex-end;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Loopwear</div>
+
+    <div class="center-links">
+        <button>Inicio</button>
+        <button onclick="location.href='productos.html'">Productos</button>
+        <button onclick="location.href='nosotros.html'">Nosotros</button>
+        <button onclick="toggleContact()">Contacto</button>
+    </div>
+
+    <div class="right-links">
+        <button onclick="openRegister()">Registro</button>
+        <button onclick="openLogin()">Login</button>
+    </div>
+
+    <!-- CONTACT DROPDOWN -->
+    <div class="contact-dropdown" id="contactBox">
+        <p><strong>Número de soporte</strong></p>
+        <p>443871520</p>
+
+        <div class="social">
+            Facebook
+            <span>LoopwearOficial</span>
+        </div>
+
+        <div class="social">
+            Instagram
+            <span>LoopwearOficial</span>
+        </div>
+
+        <div class="social">
+            X
+            <span>LoopwearOficial</span>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Dale una segunda vida a tu ropa</h1>
+        <button onclick="requireLogin()">Explorar</button>
+    </div>
+</div>
+
+<!-- GRID -->
+<div class="grid-container">
+    <div class="card card1" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Camisa Casual</h4>
+            <p>$250 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card2" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Sudadera</h4>
+            <p>$400 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card3" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Jeans</h4>
+            <p>$550 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card4" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Chaqueta</h4>
+            <p>$600 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card5" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Playera</h4>
+            <p>$200 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card6" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Short</h4>
+            <p>$180 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card7" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Tenis</h4>
+            <p>$750 MXN</p>
+        </div>
+    </div>
+
+    <div class="card card8" onclick="requireLogin()">
+        <div class="card-info">
+            <h4>Gorra</h4>
+            <p>$150 MXN</p>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTRO (NO MODIFICADO) -->
+<div class="modal" id="registerModal">
+<div class="modal-content">
+<span class="close" onclick="closeModals()">Cerrar</span>
+<h3>Registro</h3>
+<label>Nombre</label>
+<input type="text" id="regName">
+<label>Correo</label>
+<input type="email" id="regEmail">
+<label>Contraseña</label>
+<input type="password" id="regPassword">
+<label>Confirmar Contraseña</label>
+<input type="password" id="regConfirm">
+<div class="error" id="regError"></div>
+<button onclick="register()">Registrarse</button>
+</div>
+</div>
+
+<!-- LOGIN (NO MODIFICADO) -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<span class="close" onclick="closeModals()">Cerrar</span>
+<h3>Login</h3>
+<label>Correo</label>
+<input type="email" id="loginEmail">
+<label>Contraseña</label>
+<input type="password" id="loginPassword">
+<div class="error" id="loginError"></div>
+<button onclick="login()">Iniciar sesión</button>
+</div>
+</div>
+
+<script>
+let users = [];
+let loggedIn = false;
+
+function toggleContact(){
+    let box = document.getElementById("contactBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function requireLogin(){
+    if(!loggedIn){
+        openLogin();
+    }
+}
+
+function openRegister(){
+    document.getElementById("registerModal").style.display="flex";
+}
+
+function openLogin(){
+    document.getElementById("loginModal").style.display="flex";
+}
+
+function closeModals(){
+    document.getElementById("registerModal").style.display="none";
+    document.getElementById("loginModal").style.display="none";
+}
+
+function register(){
+    let name=regName.value;
+    let email=regEmail.value;
+    let password=regPassword.value;
+    let confirm=regConfirm.value;
+
+    if(password!==confirm){
+        regError.innerText="Las contraseñas no coinciden";
+        return;
+    }
+
+    if(users.find(u=>u.email===email)){
+        regError.innerText="El usuario ya existe";
+        return;
+    }
+
+    users.push({name,email,password});
+    alert("Registro exitoso");
+    closeModals();
+}
+
+function login(){
+    let email=loginEmail.value;
+    let password=loginPassword.value;
+
+    let user=users.find(u=>u.email===email && u.password===password);
+
+    if(!user){
+        loginError.innerText="Usuario no existe o contraseña incorrecta";
+        return;
+    }
+
+    loggedIn = true;
+    closeModals();
+    alert("Bienvenido "+user.name);
+}
+</script>
+
+</body>
+</html>

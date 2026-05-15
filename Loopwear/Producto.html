@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Productos - Loopwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+.navbar{
+background:#1e3a8a;
+display:flex;
+align-items:center;
+padding:15px 40px;
+position:relative;
+}
+
+.logo{
+color:white;
+font-weight:700;
+font-size:22px;
+}
+
+.center-links{
+display:flex;
+gap:25px;
+margin:0 auto;
+}
+
+.center-links button{
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.center-links button:hover{
+color:#93c5fd;
+}
+
+.profile-circle{
+width:35px;
+height:35px;
+border-radius:50%;
+background:gray;
+cursor:pointer;
+}
+
+/* CONTACT */
+.contact-dropdown{
+display:none;
+position:absolute;
+top:60px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:220px;
+}
+
+.tooltip{
+display:none;
+font-size:12px;
+color:#1e3a8a;
+}
+
+/* PROFILE */
+.profile-dropdown{
+display:none;
+position:absolute;
+top:60px;
+right:40px;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:200px;
+}
+
+.profile-dropdown button{
+display:block;
+width:100%;
+border:none;
+background:none;
+text-align:left;
+padding:8px 0;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+width:100%;
+height:300px;
+background-image:url("img/banner.jpg");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#ddd;
+display:flex;
+align-items:center;
+padding-left:8%;
+}
+
+.hero-text h1{
+margin:0;
+font-size:34px;
+}
+
+.hero-text p{
+font-size:14px;
+max-width:400px;
+}
+
+/* LAYOUT */
+.catalogo{
+display:flex;
+padding:40px 5%;
+gap:30px;
+}
+
+.filtros{
+width:260px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.filtros h3{
+margin-top:0;
+}
+
+.filtros label{
+display:block;
+margin:6px 0;
+cursor:pointer;
+}
+
+.productos{
+flex:1;
+}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card-img{
+height:200px;
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#eee;
+}
+
+.card-info{
+padding:15px;
+}
+
+.price{
+color:#1e3a8a;
+font-weight:600;
+}
+
+/* MODAL PRODUCTO */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+width:400px;
+padding:20px;
+border-radius:8px;
+text-align:center;
+}
+
+.modal-img{
+height:250px;
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+margin-bottom:10px;
+}
+
+.modal button{
+background:#1e3a8a;
+color:white;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">Loopwear</div>
+
+<div class="center-links">
+<button onclick="location.href='Iniciado.html'">Inicio</button>
+<button>Productos</button>
+<button onclick="location.href='Nosotros.html'">Nosotros</button>
+<button onclick="toggleContact()">Contacto</button>
+</div>
+
+<div class="profile-circle" onclick="toggleProfile()"></div>
+
+<div class="contact-dropdown" id="contactBox">
+<h3>Número de soporte</h3>
+<p>443871520</p>
+<div onmouseover="show(this)" onmouseout="hide(this)">Facebook<div class="tooltip">LoopwearOficial</div></div>
+<div onmouseover="show(this)" onmouseout="hide(this)">Instagram<div class="tooltip">LoopwearOficial</div></div>
+<div onmouseover="show(this)" onmouseout="hide(this)">X<div class="tooltip">LoopwearOficial</div></div>
+</div>
+
+<div class="profile-dropdown" id="profileBox">
+<button onclick="location.href='carrito.html'">Carrito</button>
+<button onclick="location.href='provedor.html'">Publicar</button>
+<button onclick="location.href='cerrarsesion.html'">Cerrar sesión</button>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-text">
+<h1>Explora la tienda</h1>
+<p>Descubre prendas únicas con historia. Cada pieza es una segunda oportunidad para vestir con propósito.</p>
+</div>
+</div>
+
+<!-- CATALOGO -->
+<div class="catalogo">
+
+<div class="filtros">
+<h3>Filtros</h3>
+
+<strong>Categoría</strong>
+<label><input type="radio" name="cat" value="all" checked onchange="filtrar()"> Todos</label>
+<label><input type="radio" name="cat" value="hombre" onchange="filtrar()"> Hombre</label>
+<label><input type="radio" name="cat" value="mujer" onchange="filtrar()"> Mujer</label>
+
+<br>
+<strong>Estado</strong>
+<label><input type="radio" name="estado" value="all" checked onchange="filtrar()"> Todos</label>
+<label><input type="radio" name="estado" value="casi nuevo" onchange="filtrar()"> Casi nuevo</label>
+<label><input type="radio" name="estado" value="usado" onchange="filtrar()"> Usado</label>
+
+<br>
+<strong>Precio máximo</strong>
+<input type="range" min="0" max="300" value="300" id="precio" oninput="filtrar()">
+<span id="precioValor">$300</span>
+
+</div>
+
+<div class="productos">
+<div class="top-bar">
+<span id="contador"></span>
+<select onchange="ordenar(this.value)">
+<option value="relevancia">Relevancia</option>
+<option value="menor">Precio menor</option>
+<option value="mayor">Precio mayor</option>
+</select>
+</div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<div class="modal-img" id="modalImg"></div>
+<h3 id="modalNombre"></h3>
+<p id="modalEstado"></p>
+<p id="modalPrecio"></p>
+<button onclick="agregarCarrito()">Agregar al carrito</button>
+<br><br>
+<button onclick="cerrarModal()">Cerrar</button>
+</div>
+</div>
+
+<script>
+
+/* ================= BASE DE DATOS SIMULADA ================= */
+
+if(!localStorage.getItem("productosAdmin")){
+
+const productosIniciales = [
+{
+nombre:"Chaqueta Denim Vintage",
+precio:45,
+categoria:"hombre",
+estado:"casi nuevo",
+img:"img/p1.jpg"
+},
+
+{
+nombre:"Suéter de Lana Beige",
+precio:32,
+categoria:"mujer",
+estado:"usado",
+img:"img/p2.jpg"
+},
+
+{
+nombre:"Bolso de Cuero Negro",
+precio:78,
+categoria:"mujer",
+estado:"nuevo",
+img:"img/p3.jpg"
+},
+
+{
+nombre:"Zapatillas Canvas Blancas",
+precio:28,
+categoria:"hombre",
+estado:"usado",
+img:"img/p4.jpg"
+}
+];
+
+localStorage.setItem(
+"productosAdmin",
+JSON.stringify(productosIniciales)
+);
+
+}
+
+let productos =
+JSON.parse(localStorage.getItem("productosAdmin")) || [];
+
+let productosFiltrados=[...productos];
+let productoActual=null;
+
+/* ================= RENDER ================= */
+
+function render(){
+let grid=document.getElementById("grid");
+grid.innerHTML="";
+productosFiltrados.forEach((p,i)=>{
+grid.innerHTML+=`
+<div class="card" onclick="abrirModal(${i})">
+<div class="card-img" style="background-image:url('${p.img}')"></div>
+<div class="card-info">
+<h4>${p.nombre}</h4>
+<div class="price">$${p.precio}</div>
+</div>
+</div>`;
+});
+document.getElementById("contador").innerText=
+`Mostrando ${productosFiltrados.length} de ${productos.length}`;
+}
+
+/* ================= FILTRO ================= */
+
+function filtrar(){
+let cat=document.querySelector('input[name="cat"]:checked').value;
+let estado=document.querySelector('input[name="estado"]:checked').value;
+let precio=document.getElementById("precio").value;
+
+document.getElementById("precioValor").innerText="$"+precio;
+
+productosFiltrados=productos.filter(p=>{
+return (cat==="all"||p.categoria===cat)
+&& (estado==="all"||p.estado===estado)
+&& p.precio<=precio;
+});
+render();
+}
+
+/* ================= ORDEN ================= */
+
+function ordenar(tipo){
+if(tipo==="menor") productosFiltrados.sort((a,b)=>a.precio-b.precio);
+if(tipo==="mayor") productosFiltrados.sort((a,b)=>b.precio-a.precio);
+render();
+}
+
+/* ================= MODAL ================= */
+
+function abrirModal(index){
+productoActual=productosFiltrados[index];
+document.getElementById("modalImg").style.backgroundImage=
+`url('${productoActual.img}')`;
+document.getElementById("modalNombre").innerText=productoActual.nombre;
+document.getElementById("modalEstado").innerText="Estado: "+productoActual.estado;
+document.getElementById("modalPrecio").innerText="$"+productoActual.precio;
+document.getElementById("modal").style.display="flex";
+}
+
+function cerrarModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* ================= CARRITO ================= */
+
+function agregarCarrito(){
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+/* Verificamos si el producto ya existe */
+let existe = carrito.find(item => item.nombre === productoActual.nombre);
+
+if(existe){
+    existe.cantidad += 1;
+}else{
+    carrito.push({
+        nombre: productoActual.nombre,
+        precio: productoActual.precio,
+        img: productoActual.img,
+        cantidad: 1
+    });
+}
+
+localStorage.setItem("carrito", JSON.stringify(carrito));
+
+window.location.href="carrito.html";
+}
+
+/* ================= NAV ================= */
+
+function toggleContact(){
+let box=document.getElementById("contactBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function toggleProfile(){
+let box=document.getElementById("profileBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function show(el){
+el.querySelector(".tooltip").style.display="block";
+}
+
+function hide(el){
+el.querySelector(".tooltip").style.display="none";
+}
+
+render();
+
+</script>
+
+</body>
+</html>

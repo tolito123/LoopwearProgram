@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carrito - Loopwear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+background:#1e3a8a;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:relative;
+}
+
+.nav-left{
+display:flex;
+gap:25px;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+font-size:15px;
+cursor:pointer;
+position:relative;
+}
+
+nav button:hover{
+opacity:0.8;
+}
+
+.circle-btn{
+width:38px;
+height:38px;
+background:#ccc;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* CONTACT DROPDOWN */
+.contact-dropdown{
+position:absolute;
+top:60px;
+left:200px;
+background:white;
+padding:20px;
+display:none;
+flex-direction:column;
+gap:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.contact-dropdown span{
+cursor:pointer;
+}
+
+.social-name{
+font-size:13px;
+color:#1e3a8a;
+display:none;
+}
+
+/* PROFILE MENU */
+.profile-menu{
+position:absolute;
+top:60px;
+right:40px;
+background:white;
+padding:20px;
+display:none;
+flex-direction:column;
+gap:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.profile-menu button{
+color:#1e3a8a;
+text-align:left;
+}
+
+/* ===== CARRITO ===== */
+.container{
+display:flex;
+justify-content:space-between;
+padding:50px;
+gap:40px;
+}
+
+.cart-items{
+flex:2;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.cart-card{
+display:flex;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+align-items:center;
+gap:20px;
+}
+
+.cart-card img{
+width:120px;
+height:120px;
+object-fit:contain;
+}
+
+.cart-info{
+flex:1;
+}
+
+.quantity{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.quantity button{
+width:30px;
+height:30px;
+background:#1e3a8a;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.remove-btn{
+color:red;
+cursor:pointer;
+margin-top:10px;
+font-size:14px;
+}
+
+/* RESUMEN */
+.summary{
+flex:1;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+height:fit-content;
+}
+
+.summary h3{
+margin-bottom:20px;
+}
+
+.summary-line{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+.buy-btn{
+width:100%;
+padding:12px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:20px;
+}
+
+.buy-btn:hover{
+opacity:0.9;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+<div class="nav-left">
+<button onclick="window.location.href='iniciado.html'">Inicio</button>
+<button onclick="window.location.href='producto.html'">Productos</button>
+<button onclick="window.location.href='nosotros.html'">Nosotros</button>
+
+<button onclick="toggleContact()">Contacto</button>
+</div>
+
+<div class="circle-btn" onclick="toggleProfile()"></div>
+
+<div class="contact-dropdown" id="contactBox">
+<strong>Número de soporte</strong>
+<span>443871520</span>
+<span onmouseover="showName(this)" onmouseout="hideName(this)">Facebook
+<div class="social-name">LoopwearOficial</div>
+</span>
+<span onmouseover="showName(this)" onmouseout="hideName(this)">Instagram
+<div class="social-name">LoopwearOficial</div>
+</span>
+<span onmouseover="showName(this)" onmouseout="hideName(this)">X
+<div class="social-name">LoopwearOficial</div>
+</span>
+</div>
+
+<div class="profile-menu" id="profileMenu">
+<button onclick="window.location.href='Perfil.html'">Perfil</button>
+<button onclick="window.location.href='carrito.html'">Carrito</button>
+<button onclick="window.location.href='publicar.html'">Publicar</button>
+<button onclick="window.location.href='logout.html'">Cerrar sesión</button>
+
+</div>
+
+</nav>
+
+<!-- ===== CONTENIDO ===== -->
+<div class="container">
+
+<div class="cart-items" id="cartItems"></div>
+
+<div class="summary">
+<h3>Resumen del pedido</h3>
+<div class="summary-line">
+<span>Subtotal</span>
+<span id="subtotal">$0</span>
+</div>
+<hr>
+<div class="summary-line">
+<strong>Total</strong>
+<strong id="total">$0</strong>
+</div>
+<button class="buy-btn" onclick="finalizarCompra()">Finalizar compra</button>
+</div>
+
+</div>
+
+<script>
+
+/* ===== NAV ===== */
+function toggleContact(){
+let box=document.getElementById("contactBox");
+box.style.display=box.style.display==="flex"?"none":"flex";
+}
+
+function toggleProfile(){
+let box=document.getElementById("profileMenu");
+box.style.display=box.style.display==="flex"?"none":"flex";
+}
+
+function showName(el){
+el.querySelector(".social-name").style.display="block";
+}
+
+function hideName(el){
+el.querySelector(".social-name").style.display="none";
+}
+
+/* ===== CARRITO FUNCIONAL ===== */
+
+let carrito=JSON.parse(localStorage.getItem("carrito")) || [];
+
+function renderCarrito(){
+let container=document.getElementById("cartItems");
+container.innerHTML="";
+let subtotal=0;
+
+carrito.forEach((item,index)=>{
+
+subtotal+=item.precio*item.cantidad;
+
+container.innerHTML+=`
+<div class="cart-card">
+<img src="${item.img}">
+<div class="cart-info">
+<h3>${item.nombre}</h3>
+<p>$${item.precio}</p>
+
+<div class="quantity">
+<button onclick="cambiarCantidad(${index},-1)">-</button>
+<span>${item.cantidad}</span>
+<button onclick="cambiarCantidad(${index},1)">+</button>
+</div>
+
+<div class="remove-btn" onclick="eliminarProducto(${index})">
+Eliminar
+</div>
+</div>
+</div>
+`;
+});
+
+document.getElementById("subtotal").innerText="$"+subtotal.toFixed(2);
+document.getElementById("total").innerText="$"+subtotal.toFixed(2);
+
+localStorage.setItem("carrito",JSON.stringify(carrito));
+}
+
+function cambiarCantidad(index,cambio){
+carrito[index].cantidad+=cambio;
+if(carrito[index].cantidad<=0){
+carrito.splice(index,1);
+}
+renderCarrito();
+}
+
+function eliminarProducto(index){
+carrito.splice(index,1);
+renderCarrito();
+}
+
+/* ===== FINALIZAR COMPRA ===== */
+
+function finalizarCompra(){
+
+/* AQUI IRÁ CONEXIÓN A BASE DE DATOS */
+
+fetch("actualizarStock.php",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(carrito)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Compra realizada correctamente");
+carrito=[];
+localStorage.removeItem("carrito");
+renderCarrito();
+})
+.catch(err=>{
+console.log("Error conexión futura:",err);
+});
+
+/* IMPORTANTE:
+Aquí es donde conectarás tu backend.
+Este fetch enviará los productos comprados
+para que reduzcas el stock en la base de datos.
+*/
+}
+
+renderCarrito();
+
+</script>
+
+</body>
+</html>

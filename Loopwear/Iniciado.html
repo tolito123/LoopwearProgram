@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loopwear</title>
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+/* NAVBAR */
+.navbar{
+background:#1e3a8a;
+display:flex;
+align-items:center;
+padding:15px 40px;
+position:relative;
+}
+
+.logo{
+color:white;
+font-size:26px;
+font-weight:bold;
+}
+
+.center-links{
+display:flex;
+gap:25px;
+margin:0 auto;
+}
+
+.center-links button{
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+font-size:14px;
+}
+
+.center-links button:hover{
+color:#93c5fd;
+}
+
+.profile-circle{
+width:35px;
+height:35px;
+border-radius:50%;
+background:gray;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+width:90%;
+height:400px;
+margin:40px auto;
+border-radius:10px;
+background-image:url("img/hero.jpg");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+display:flex;
+align-items:center;
+padding-left:60px;
+color:white;
+background-color:#ccc;
+}
+
+.hero-content{
+max-width:40%;
+}
+
+.hero button{
+padding:10px 20px;
+border:none;
+background:#1e3a8a;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* GRID */
+.grid-container{
+width:90%;
+margin:40px auto;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.card{
+border-radius:8px;
+overflow:hidden;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card-image{
+height:150px;
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#ddd;
+}
+
+.card-info{
+background:white;
+padding:10px;
+text-align:left;
+}
+
+.card-info h4{
+margin:5px 0;
+}
+
+.card-info p{
+margin:5px 0;
+font-weight:bold;
+color:#1e3a8a;
+}
+
+.card-info button{
+background:#1e3a8a;
+border:none;
+color:white;
+padding:6px 12px;
+cursor:pointer;
+border-radius:4px;
+}
+
+/* CONTACT DROPDOWN */
+.contact-dropdown{
+display:none;
+position:absolute;
+top:60px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:220px;
+}
+
+.social{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-top:10px;
+}
+
+.tooltip{
+display:none;
+font-size:12px;
+color:#1e3a8a;
+}
+
+/* PROFILE DROPDOWN */
+.profile-dropdown{
+display:none;
+position:absolute;
+top:60px;
+right:40px;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:200px;
+}
+
+.profile-dropdown button{
+display:block;
+width:100%;
+border:none;
+background:none;
+text-align:left;
+padding:8px 0;
+cursor:pointer;
+}
+
+.profile-dropdown button:hover{
+color:#1e3a8a;
+}
+.inicio-layout{
+width:90%;
+margin:50px auto;
+display:grid;
+grid-template-columns:320px 1fr;
+gap:25px;
+}
+
+/* IZQUIERDA */
+
+.destacado{
+background:#111;
+color:white;
+border-radius:18px;
+padding:25px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+min-height:650px;
+}
+
+.destacado h2{
+font-size:34px;
+margin:0;
+}
+
+.destacado p{
+color:#ddd;
+line-height:1.5;
+}
+
+.destacado-img{
+height:350px;
+border-radius:15px;
+background-size:cover;
+background-position:center;
+margin:20px 0;
+}
+
+.destacado button{
+padding:14px;
+border:none;
+border-radius:10px;
+background:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* DERECHA */
+
+.productos-dinamicos{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.producto-card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+transition:.3s;
+}
+
+.producto-card:hover{
+transform:translateY(-5px);
+}
+
+.producto-img{
+height:240px;
+background-size:cover;
+background-position:center;
+}
+
+.producto-info{
+padding:18px;
+}
+
+.producto-info h3{
+margin:0;
+font-size:22px;
+}
+
+.producto-info p{
+color:#1e3a8a;
+font-weight:bold;
+font-size:20px;
+}
+
+/* HERO SECUNDARIO */
+
+.hero-secundario{
+width:90%;
+margin:60px auto;
+background:white;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:40px;
+gap:40px;
+}
+
+.hero-sec-texto{
+max-width:500px;
+}
+
+.hero-sec-texto h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.hero-sec-texto p{
+color:#555;
+line-height:1.6;
+}
+
+.hero-sec-texto button{
+margin-top:20px;
+padding:14px 25px;
+border:none;
+background:#1e3a8a;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.hero-sec-img img{
+width:420px;
+border-radius:18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+
+<div class="logo">Loopwear</div>
+
+<div class="center-links">
+<button>Inicio</button>
+<button onclick="location.href='Producto.html'">Productos</button>
+<button onclick="location.href='Nosotros.html'">Nosotros</button>
+<button onclick="toggleContact()">Contacto</button>
+</div>
+
+<div class="profile-circle" onclick="toggleProfile()"></div>
+
+<div class="contact-dropdown" id="contactBox">
+<h3>Número de soporte</h3>
+<p>443871520</p>
+
+<div class="social">
+<div onmouseover="show(this)" onmouseout="hide(this)">
+Facebook
+<div class="tooltip">LoopwearOficial</div>
+</div>
+
+<div onmouseover="show(this)" onmouseout="hide(this)">
+Instagram
+<div class="tooltip">LoopwearOficial</div>
+</div>
+
+<div onmouseover="show(this)" onmouseout="hide(this)">
+X
+<div class="tooltip">LoopwearOficial</div>
+</div>
+</div>
+</div>
+
+<div class="profile-dropdown" id="profileBox">
+<button onclick="goPerfil()">Perfil</button>
+<button onclick="goCarrito()">Carrito</button>
+<button onclick="goPublicar()">Publicar</button>
+<button onclick="goCerrar()">Cerrar sesión</button>
+</div>
+
+</div>
+
+<div class="hero">
+<div class="hero-content">
+<h1>Tu ropa dará felicidad en otro lugar</h1>
+<button onclick="openLogin()">Explorar</button>
+</div>
+</div>
+
+<div class="inicio-layout">
+
+<div class="destacado">
+
+<div class="destacado-texto">
+<h2>Lo más buscado</h2>
+
+<p>
+Estas prendas están volando.
+No te quedes sin la tuya.
+</p>
+</div>
+
+<div class="destacado-img" id="destacadoImg"></div>
+
+<button onclick="goProductos()">
+Ver todo el catálogo
+</button>
+
+</div>
+
+<div class="productos-dinamicos" id="productosInicio">
+</div>
+
+</div>
+
+<script>
+
+function toggleContact(){
+let box=document.getElementById("contactBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function toggleProfile(){
+let box=document.getElementById("profileBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function show(el){
+el.querySelector(".tooltip").style.display="block";
+}
+
+function hide(el){
+el.querySelector(".tooltip").style.display="none";
+}
+
+function goProductos(){window.location.href="productos.html";}
+function goNosotros(){window.location.href="nosotros.html";}
+function goPerfil(){window.location.href="perfil.html";}
+function goCarrito(){window.location.href="carrito.html";}
+function goPublicar(){window.location.href="provedor.html";}
+function goCerrar(){window.location.href="cerrarsesion.html";}
+
+function openLogin(){
+alert("Debes iniciar sesión primero");
+}
+
+function addToCart(index){
+localStorage.setItem("productoSeleccionado",JSON.stringify(productos[index]));
+window.location.href="carrito.html";
+}
+/* PRODUCTOS DINÁMICOS */
+
+const productosInicio =
+JSON.parse(localStorage.getItem("productosAdmin")) || [];
+
+const contenedor =
+document.getElementById("productosInicio");
+
+const destacados =
+productosInicio.slice(0,4);
+
+destacados.forEach(p=>{
+
+contenedor.innerHTML += `
+
+<div class="producto-card">
+
+<div class="producto-img"
+style="background-image:url('${p.img}')">
+</div>
+
+<div class="producto-info">
+
+<h3>${p.nombre}</h3>
+
+<p>$${p.precio}</p>
+
+<span>${p.estado}</span>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+/* IMAGEN IZQUIERDA */
+
+if(productosInicio.length > 0){
+
+document.getElementById("destacadoImg")
+.style.backgroundImage =
+`url('${productosInicio[0].img}')`;
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nosotros - Loopwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#f4f4f4;
+color:#333;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+background:#1e3a8a;
+display:flex;
+align-items:center;
+padding:15px 40px;
+position:relative;
+}
+
+.logo{
+color:white;
+font-size:24px;
+font-weight:700;
+}
+
+.center-links{
+display:flex;
+gap:25px;
+margin:0 auto;
+}
+
+.center-links button{
+background:none;
+border:none;
+color:white;
+font-size:14px;
+cursor:pointer;
+}
+
+.center-links button:hover{
+color:#93c5fd;
+}
+
+.profile-circle{
+width:35px;
+height:35px;
+border-radius:50%;
+background:gray;
+cursor:pointer;
+}
+
+/* CONTACT DROPDOWN */
+.contact-dropdown{
+display:none;
+position:absolute;
+top:60px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:220px;
+}
+
+.social{
+margin-top:10px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.tooltip{
+display:none;
+font-size:12px;
+color:#1e3a8a;
+}
+
+/* PROFILE DROPDOWN */
+.profile-dropdown{
+display:none;
+position:absolute;
+top:60px;
+right:40px;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+width:200px;
+}
+
+.profile-dropdown button{
+display:block;
+width:100%;
+border:none;
+background:none;
+text-align:left;
+padding:8px 0;
+cursor:pointer;
+}
+
+.profile-dropdown button:hover{
+color:#1e3a8a;
+}
+
+/* ================= HERO ================= */
+
+.hero-nosotros{
+width:100%;
+height:500px;
+background-image:url("img/Gemini_Generated_Image_qglzquqglzquqglz.png");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#ccc;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+.hero-nosotros h1{
+font-size:40px;
+color:white;
+max-width:900px;
+text-shadow:0px 4px 10px rgba(0,0,0,0.7);
+}
+
+/* ================= MISION ================= */
+
+.mision-section{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+padding:80px 10%;
+}
+
+.mision-text{
+flex:1;
+}
+
+.mision-text h2{
+font-size:28px;
+color:#1e3a8a;
+}
+
+.mision-text p{
+margin-top:15px;
+line-height:1.6;
+}
+
+.mision-img{
+flex:1;
+height:300px;
+background-image:url("img/Gemini_Generated_Image_4z49st4z49st4z49.png");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#ddd;
+}
+
+/* ================= VALORES ================= */
+
+.valores{
+padding:60px 10%;
+text-align:center;
+}
+
+.valores h2{
+font-size:30px;
+margin-bottom:40px;
+color:#1e3a8a;
+}
+
+.valores-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.valor{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.valor:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.valor h3{
+color:#1e3a8a;
+margin-bottom:10px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+background:#1e3a8a;
+color:white;
+padding:50px 10%;
+display:flex;
+justify-content:space-around;
+text-align:center;
+}
+
+.stats div{
+font-size:20px;
+}
+
+.stats strong{
+font-size:30px;
+display:block;
+}
+
+/* ================= EQUIPO ================= */
+
+.equipo{
+padding:70px 10%;
+text-align:center;
+}
+
+.equipo h2{
+font-size:28px;
+margin-bottom:40px;
+color:#1e3a8a;
+}
+
+.team-grid{
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+.member{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+width:250px;
+}
+
+.member-img{
+height:200px;
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+background-color:#ddd;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">Loopwear</div>
+
+<div class="center-links">
+<button onclick="location.href='Iniciado.html'">Inicio</button>
+<button onclick="location.href='Producto.html'">Productos</button>
+<button>Nosotros</button>
+<button onclick="toggleContact()">Contacto</button>
+</div>
+
+<div class="profile-circle" onclick="toggleProfile()"></div>
+
+<div class="contact-dropdown" id="contactBox">
+<h3>Número de soporte</h3>
+<p>443871520</p>
+<div class="social">
+<div onmouseover="show(this)" onmouseout="hide(this)">
+Facebook
+<div class="tooltip">LoopwearOficial</div>
+</div>
+<div onmouseover="show(this)" onmouseout="hide(this)">
+Instagram
+<div class="tooltip">LoopwearOficial</div>
+</div>
+<div onmouseover="show(this)" onmouseout="hide(this)">
+X
+<div class="tooltip">LoopwearOficial</div>
+</div>
+</div>
+</div>
+
+<div class="profile-dropdown" id="profileBox">
+<button onclick="window.location.href='Perfil.html'">Perfil</button>
+<button onclick="location.href='carrito.html'">Carrito</button>
+<button onclick="location.href='provedor.html'">Publicar</button>
+<button onclick="location.href='cerrarsesion.html'">Cerrar sesión</button>
+</div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero-nosotros">
+<h1>Loopwear nació de una idea simple: la ropa merece una segunda oportunidad</h1>
+</div>
+
+<!-- MISION -->
+<div class="mision-section">
+<div class="mision-text">
+<h2>Reducir el desperdicio textil, una prenda a la vez</h2>
+<p>
+En Loopwear creemos que cada prenda tiene una historia que merece continuar.
+Nuestra misión es conectar personas para extender la vida útil de la ropa,
+disminuir el impacto ambiental y fomentar una cultura de consumo responsable.
+</p>
+</div>
+<div class="mision-img"></div>
+</div>
+
+<!-- VALORES -->
+<div class="valores">
+<h2>Nuestros valores</h2>
+
+<div class="valores-grid">
+
+<div class="valor">
+<h3>Economía Circular</h3>
+<p>Promovemos la reutilización y el aprovechamiento máximo de cada prenda.</p>
+</div>
+
+<div class="valor">
+<h3>Moda Consciente</h3>
+<p>Fomentamos decisiones responsables en la compra y venta de ropa.</p>
+</div>
+
+<div class="valor">
+<h3>Comunidad Real</h3>
+<p>Construimos una red basada en confianza y apoyo mutuo.</p>
+</div>
+
+<div class="valor">
+<h3>Confianza y Seguridad</h3>
+<p>Protegemos la información y garantizamos transacciones seguras.</p>
+</div>
+
+<div class="valor">
+<h3>Accesibilidad</h3>
+<p>Hacemos que la moda sostenible esté al alcance de todos.</p>
+</div>
+
+<div class="valor">
+<h3>Impacto Medible</h3>
+<p>Medimos y comunicamos nuestro impacto ambiental positivo.</p>
+</div>
+
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+<div><strong>12,540+</strong>Prendas reutilizadas</div>
+<div><strong>8.2 Ton</strong>Textil evitado en vertederos</div>
+<div><strong>4,800+</strong>Miembros activos</div>
+<div><strong>96%</strong>Satisfacción de usuarios</div>
+</div>
+
+<!-- EQUIPO -->
+<div class="equipo">
+<h2>Quienes hacen Loopwear posible</h2>
+
+<div class="team-grid">
+
+<div class="member">
+<div class="member-img" style="background-image:url('img/team1.jpg')"></div>
+<p>Ana Martínez</p>
+</div>
+
+<div class="member">
+<div class="member-img" style="background-image:url('img/team2.jpg')"></div>
+<p>Carlos Ramírez</p>
+</div>
+
+<div class="member">
+<div class="member-img" style="background-image:url('img/team3.jpg')"></div>
+<p>Lucía Herrera</p>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function toggleContact(){
+let box=document.getElementById("contactBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function toggleProfile(){
+let box=document.getElementById("profileBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function show(el){
+el.querySelector(".tooltip").style.display="block";
+}
+
+function hide(el){
+el.querySelector(".tooltip").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
